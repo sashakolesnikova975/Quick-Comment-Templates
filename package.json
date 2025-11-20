@@ -1,0 +1,46 @@
+{
+  "name": "quick-comment-templates",
+  "displayName": "Quick Comment Templates",
+  "version": "1.0.0",
+  "main": "extension.js",
+  "engines": {"vscode": "^1.60.0"},
+  "activationEvents": ["onCommand:quick-comment.insert"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "quick-comment.insert",
+        "title": "Insert Comment"
+      },
+      {
+        "command": "quick-comment.manage",
+        "title": "Manage Comment Templates"
+      },
+      {
+        "command": "quick-comment.add",
+        "title": "Add New Template"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "quick-comment.insert",
+        "key": "ctrl+alt+c",
+        "mac": "cmd+alt+c"
+      }
+    ],
+    "configuration": {
+      "title": "Quick Comment Templates",
+      "properties": {
+        "quickComment.templates": {
+          "type": "object",
+          "default": {
+            "TODO": "// TODO: ${CURSOR}",
+            "FIXME": "// FIXME: ${CURSOR}",
+            "HEADER": "// Created by ${USER} on ${DATE}",
+            "METHOD": "/**\n * ${CURSOR}\n */"
+          },
+          "description": "Your comment templates"
+        }
+      }
+    }
+  }
+}
